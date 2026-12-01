@@ -26,7 +26,7 @@ AliceConfig.RelativeCmds = {
 		hl.exec_cmd("hyprctl dispatch \"hl.dsp.global('quickshell:wallpaperpicker')\"")
 	end,
 	["default"] = function()
-		hl.exec_cmd("walker")
+		hl.exec_cmd("fuzzel")
 	end,
 }
 AliceConfig.AppBindings = {

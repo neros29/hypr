@@ -2,11 +2,7 @@
 --                  SYSTEM BINDS
 -- ===================================================
 --
-hl.bind(
-	AliceConfig.MainMod .. " + SPACE",
-	hl.dsp.exec_cmd("omarchy-launch-walker"),
-	{ description = "Open app launcher" }
-)
+hl.bind(AliceConfig.MainMod .. " + SPACE", hl.dsp.exec_cmd("fuzzel"), { description = "Open app launcher" })
 
 hl.bind(AliceConfig.MainMod .. " + W", hl.dsp.window.close(), { description = "Close window" })
 hl.bind(AliceConfig.MainMod .. " + CTRL + W", hl.dsp.window.kill(), { description = "Close window" })
@@ -67,7 +63,7 @@ hl.bind(
 )
 hl.bind(
 	AliceConfig.MainMod .. " + v",
-	hl.dsp.exec_cmd("omarchy-launch-walker -m clipboard"),
+	hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"),
 	{ description = "Open clipboard history" }
 )
 hl.bind(
@@ -95,3 +91,7 @@ hl.bind(
 	hl.dsp.exec_cmd("/home/neros/.alice/bin/date-gen time"),
 	{ description = "Copy current date and time to clipboard" }
 )
+hl.bind("CTRL + B", function()
+	hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = "c" }))
+	hl.exec_cmd('bg-next "$(wl-paste)" wipe')
+end, { description = "Wallpaper switch." })
